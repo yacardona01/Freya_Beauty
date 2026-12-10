@@ -1,0 +1,234 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Freya Beauty design system — rosa pastel, rosa palo, blanco crema, beige y dorado suave.
+ * All colors are oklch tokens; components only use the semantic classes below.
+ */
+
+@theme inline {
+  --font-display: "Cormorant Garamond", "Georgia", serif;
+  --font-caps: "Cinzel", "Georgia", serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-blush: var(--blush);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --animate-sparkle: sparkle 3.2s ease-in-out infinite;
+  --animate-float-soft: float-soft 7s ease-in-out infinite;
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.982 0.009 55);
+  --foreground: oklch(0.34 0.045 18);
+  --card: oklch(0.995 0.004 60);
+  --card-foreground: oklch(0.34 0.045 18);
+  --popover: oklch(0.995 0.004 60);
+  --popover-foreground: oklch(0.34 0.045 18);
+  --primary: oklch(0.6 0.115 8);
+  --primary-foreground: oklch(0.99 0.006 60);
+  --primary-soft: oklch(0.72 0.09 10);
+  --secondary: oklch(0.935 0.035 10);
+  --secondary-foreground: oklch(0.4 0.07 12);
+  --muted: oklch(0.953 0.016 60);
+  --muted-foreground: oklch(0.52 0.04 22);
+  --accent: oklch(0.915 0.04 72);
+  --accent-foreground: oklch(0.38 0.05 45);
+  --gold: oklch(0.63 0.085 50);
+  --gold-soft: oklch(0.82 0.06 70);
+  --blush: oklch(0.885 0.055 8);
+  --whatsapp: oklch(0.62 0.15 152);
+  --whatsapp-foreground: oklch(0.99 0.006 60);
+  --success: oklch(0.6 0.12 150);
+  --destructive: oklch(0.58 0.2 25);
+  --destructive-foreground: oklch(0.99 0.006 60);
+  --border: oklch(0.9 0.028 18);
+  --input: oklch(0.9 0.028 18);
+  --ring: oklch(0.72 0.09 10);
+  --chart-1: oklch(0.6 0.115 8);
+  --chart-2: oklch(0.63 0.085 50);
+  --chart-3: oklch(0.82 0.06 70);
+  --chart-4: oklch(0.885 0.055 8);
+  --chart-5: oklch(0.52 0.04 22);
+  --sidebar: oklch(0.982 0.009 55);
+  --sidebar-foreground: oklch(0.34 0.045 18);
+  --sidebar-primary: oklch(0.6 0.115 8);
+  --sidebar-primary-foreground: oklch(0.99 0.006 60);
+  --sidebar-accent: oklch(0.935 0.035 10);
+  --sidebar-accent-foreground: oklch(0.4 0.07 12);
+  --sidebar-border: oklch(0.9 0.028 18);
+  --sidebar-ring: oklch(0.72 0.09 10);
+
+  --gradient-blush: linear-gradient(
+    160deg,
+    oklch(0.97 0.022 20) 0%,
+    oklch(0.955 0.03 40) 55%,
+    oklch(0.965 0.02 75) 100%
+  );
+  --gradient-rose: linear-gradient(
+    135deg,
+    oklch(0.66 0.11 8),
+    oklch(0.6 0.115 8) 50%,
+    oklch(0.64 0.09 40)
+  );
+  --gradient-gold: linear-gradient(
+    120deg,
+    oklch(0.58 0.08 45),
+    oklch(0.78 0.07 70) 45%,
+    oklch(0.6 0.085 40)
+  );
+  --shadow-soft: 0 10px 30px -14px color-mix(in oklab, var(--primary) 35%, transparent);
+  --shadow-card:
+    0 2px 6px -2px color-mix(in oklab, var(--foreground) 10%, transparent),
+    0 18px 40px -24px color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility bg-blush-gradient {
+  background-image: var(--gradient-blush);
+}
+@utility bg-rose-gradient {
+  background-image: var(--gradient-rose);
+}
+@utility text-gold-gradient {
+  background-image: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+@utility font-caps {
+  font-family: var(--font-caps);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+@utility ribbon-divider {
+  height: 1px;
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold-soft),
+    var(--gold),
+    var(--gold-soft),
+    transparent
+  );
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(20deg);
+  }
+}
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
