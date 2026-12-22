@@ -52,6 +52,22 @@ const VALID_VARIANT_LABELS = new Set<NonNullable<Product["variantLabel"]>>([
   "Opción",
 ]);
 
+const STATIC_IMAGES_BY_ID = new Map<string, string[]>(
+  PRODUCTS.map((p) => [p.id, p.images ?? []]),
+);
+
+function resolveProductImages(id: string, rawImages?: string[] | null): string[] | undefined {
+  if (!rawImages || rawImages.length === 0) return undefined;
+  const fallback = STATIC_IMAGES_BY_ID.get(id) ?? [];
+  const resolved = rawImages.map((url, idx) => {
+    if (url.startsWith("/src/assets/") || url.startsWith("/@fs/")) {
+      return fallback[idx] ?? fallback[0] ?? url;
+    }
+    return url;
+  });
+  return resolved.length > 0 ? resolved : undefined;
+}
+
 function rowToProduct(row: ProductRow): Product {
   const category: CategoryId = VALID_CATEGORIES.has(row.category)
     ? (row.category as CategoryId)
@@ -86,7 +102,10 @@ function rowToProduct(row: ProductRow): Product {
       ? { unavailableVariants: row.unavailable_variants }
       : {}),
     ...(variantLabel ? { variantLabel } : {}),
-    ...(row.images && row.images.length > 0 ? { images: row.images } : {}),
+    ...(() => {
+      const images = resolveProductImages(row.id, row.images);
+      return images ? { images } : {};
+    })(),
     ...(row.featured ? { featured: true } : {}),
     ...(row.is_new ? { isNew: true } : {}),
     ...(row.promo ? { promo: row.promo } : {}),
